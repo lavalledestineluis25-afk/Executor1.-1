@@ -1531,6 +1531,9 @@ function Executor:_buildSidebar()
         Position = UDim2.fromOffset(8, 7), Size = UDim2.fromOffset(14, 14), BackgroundTransparency = 1, Image = self:Icon("search"),
         ScaleType = Enum.ScaleType.Fit, ZIndex = 5, Parent = searchBox,
     })
+
+U.SearchBox = searchBox
+    
     local search = create("TextBox", {
         Name = "Search", BackgroundTransparency = 1, Position = UDim2.fromOffset(28, 0), Size = UDim2.new(1, -34, 1, 0), Text = "",
         PlaceholderText = "Search scripts", Font = Enum.Font.Gotham, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left,
@@ -1582,7 +1585,9 @@ function Executor:SetSidebarMode(name)
         b.On = (n == name)
         b.Paint(true)
     end
-    U.Search.Parent.Visible = (name == "Scripts")
+    if U.SearchBox and U.SearchBox.Parent then
+    U.SearchBox.Visible = (name == "Scripts")
+end
     if name == "Scripts" then
         self:RefreshScripts()
     else
