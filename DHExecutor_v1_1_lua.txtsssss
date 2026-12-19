@@ -1957,7 +1957,7 @@ function Executor:SetTheme(name)
         b.On = (n == self.ThemeName)
         b.Paint(false)
     end
-    self:SetStatus(self.Status, self.StatusKind)
+    self:SetStatus(self.Status or "Ready", self.StatusKind)
     self:_saveSettings()
 end
 
